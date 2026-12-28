@@ -2,19 +2,25 @@
 
 Critical incidents are the most urgent, and the slowest to solve. Half of them took more than **3.3 days**, against 0.9 days for Moderate and 0.2 for Low.
 
-![Median days to resolve, by priority](images/median-days-by-priority.png)
+![The dashboard: Critical incidents take a median of 3.3 days, the longest of the four priorities](images/dashboard.png)
 
-**Recommendation:** name one person to follow each Critical incident until it is solved, for one month, and compare the median with 3.3 days. That is about three incidents a day. Before that, check how the SLA is measured (see Limits). The one-page memo for the manager: [report/memo.md](report/memo.md).
+**Recommendation:** name one person to follow each Critical incident until it is solved. That is about three incidents a day. Do it for three months and aim for a median under 2 days. Before that, check how the SLA is measured (see Limits).
+
+- [Tableau workbook](dashboard/it-incidents.twbx): the dashboard, and a story with six questions and what to do about each
+- [PowerPoint](report/it-incidents-story.pptx): the same story in eight slides, with likely questions in the notes
+- [One-page memo](report/memo.md) for the manager
 
 ## Data
 
 - **Source:** Amaral, C., Fantinato, M., & Peres, S. (2018). *Incident management process enriched event log* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C57S4H
-- **Licence:** CC BY 4.0. The CSV is not in this repository.
+- **Licence:** CC BY 4.0. The CSV is not in this repository. The Tableau workbook holds one row for each incident, with the days to solve added.
 - **Size:** 141,712 events for 24,918 incidents, 36 columns, anonymised, from one IT company's ServiceNow system.
 
 ## Questions and answers
 
 **1. Which priorities and categories take longest?**
+
+![Median days to resolve, by priority](images/median-days-by-priority.png)
 
 | Priority | Solved incidents | Median days | Marked as on time |
 |---|---|---|---|
@@ -23,7 +29,7 @@ Critical incidents are the most urgent, and the slowest to solve. Half of them t
 | Moderate | 22,010 | 0.9 | 15,145 of 23,466 (65%) |
 | Low | 674 | 0.2 | 651 of 774 (84%) |
 
-Among the larger categories, Category 34 is the slowest: 499 solved incidents with a median of 16.9 days.
+Among the larger categories, Category 34 is the slowest: 499 solved incidents with a median of 16.9 days. It has 2% of the solved incidents and 16% of all the days spent waiting.
 
 **2. Do incidents that move between teams, or are opened again, take longer?**
 
@@ -43,6 +49,10 @@ Busy does not mean slow. Monday's median is 0.9 days, the same as Thursday's. Fr
 
 I first thought of more staff on Monday mornings, because that is when most incidents arrive. Then I checked, and Monday is not slower than other days. Critical incidents are, so I would start there.
 
+**5. How will I know that it worked?**
+
+One good month would say little, because the monthly median for Critical already moved between 1.3 and 4.8 days. Over three months, chance alone still gives medians between 2.0 and 5.4 days. So the target is a median under 2 days. The calculation is in [`3_trial_target.ipynb`](notebooks/3_trial_target.ipynb).
+
 ## Method
 
 1. Read `?` as a missing value.
@@ -61,4 +71,5 @@ I first thought of more staff on Monday mornings, because that is when most inci
 ## How to run it
 
 1. Download the CSV from the UCI link above and put it in `notebooks/`.
-2. Run [`notebooks/1_prepare.ipynb`](notebooks/1_prepare.ipynb), then [`notebooks/2_analysis.ipynb`](notebooks/2_analysis.ipynb). They need Python with pandas and matplotlib.
+2. Run [`notebooks/1_prepare.ipynb`](notebooks/1_prepare.ipynb), then [`notebooks/2_analysis.ipynb`](notebooks/2_analysis.ipynb) and [`notebooks/3_trial_target.ipynb`](notebooks/3_trial_target.ipynb). They need Python with pandas and matplotlib.
+3. Open the dashboard in Tableau Desktop or in the free Tableau Public app, version 2026.3 or newer. It has its own data.
