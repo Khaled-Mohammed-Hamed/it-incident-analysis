@@ -4,6 +4,8 @@ Critical incidents are the most urgent, and the slowest to solve. Half of them t
 
 ![The dashboard: Critical incidents take a median of 3.3 days, the longest of the four priorities](images/dashboard.png)
 
+**Interactive version on Tableau Public:** [dashboard](https://public.tableau.com/app/profile/khaled.hamed3036/viz/ITIncidentDashboardandStory/Incidentdashboard) and [story](https://public.tableau.com/app/profile/khaled.hamed3036/viz/ITIncidentDashboardandStory/Incidentstory)
+
 **Recommendation:** name one person to follow each Critical incident until it is solved. That is about three incidents a day. Do it for three months and aim for a median under 2 days. Before that, check how the SLA is measured (see Limits).
 
 - [Tableau workbook](dashboard/it-incidents.twbx): the dashboard, and a story with six questions and what to do about each
