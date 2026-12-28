@@ -75,3 +75,7 @@ One good month would say little, because the monthly median for Critical already
 1. Download the CSV from the UCI link above and put it in `notebooks/`.
 2. Run [`notebooks/1_prepare.ipynb`](notebooks/1_prepare.ipynb), then [`notebooks/2_analysis.ipynb`](notebooks/2_analysis.ipynb) and [`notebooks/3_trial_target.ipynb`](notebooks/3_trial_target.ipynb). They need Python with pandas and matplotlib.
 3. Open the dashboard in Tableau Desktop or in the free Tableau Public app, version 2026.3 or newer. It has its own data.
+
+---
+
+**Author:** Khaled Hamed ([LinkedIn](https://www.linkedin.com/in/khaled--hamed/))
